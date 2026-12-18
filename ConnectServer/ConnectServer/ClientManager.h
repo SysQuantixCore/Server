@@ -1,6 +1,7 @@
-// ClientManager.h: interface for the CClientManager class.
-//
-//////////////////////////////////////////////////////////////////////
+/**
+ * @file    ClientManager.h
+ * @brief   Declares CClientManager for tracking client connections and state.
+ */
 
 #pragma once
 
