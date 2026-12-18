@@ -1,6 +1,8 @@
 /**
  * @file    ClientManager.h
- * @brief   Declares CClientManager for tracking client connections and state.
+ * @brief   [EN] Declares CClientManager for tracking client connections and state.
+ *          [PT] Declara CClientManager para rastrear conexões e estado dos clientes.
+ *          [ES] Declara CClientManager para rastrear conexiones y estado de los clientes.
  */
 
 #pragma once
