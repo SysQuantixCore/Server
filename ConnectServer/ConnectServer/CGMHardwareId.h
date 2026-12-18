@@ -1,3 +1,10 @@
+/**
+ * @file    CGMHardwareId.h
+ * @brief   [EN] Declares CGMHardwareId for managing and limiting connections per Hardware ID.
+ *          [PT] Declara CGMHardwareId para gerenciar e limitar conexões por Hardware ID.
+ *          [ES] Declara CGMHardwareId para gestionar y limitar conexiones por Hardware ID.
+ */
+
 #pragma once
 
 struct HARDWARE_ID_INFO
