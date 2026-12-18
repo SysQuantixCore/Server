@@ -1,3 +1,10 @@
+/**
+ * @file    CGMHardwareId.cpp
+ * @brief   [EN] Implements CGMHardwareId for managing and limiting connections per Hardware ID.
+ *          [PT] Implementa CGMHardwareId para gerenciar e limitar conexões por Hardware ID.
+ *          [ES] Implementa CGMHardwareId para gestionar y limitar conexiones por Hardware ID.
+ */
+
 #include "StdAfx.h"
 #include "CGMHardwareId.h"
 
