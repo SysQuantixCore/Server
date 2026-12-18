@@ -1,6 +1,9 @@
-// ClientManager.cpp: implementation of the CClientManager class.
-//
-//////////////////////////////////////////////////////////////////////
+/**
+ * @file    ClientManager.cpp
+ * @brief   [EN] Implements CClientManager for tracking client connections and state.
+ *          [PT] Implementa CClientManager para rastrear conexões e estado dos clientes.
+ *          [ES] Implementa CClientManager para rastrear conexiones y estado de los clientes.
+ */
 
 #include "stdafx.h"
 #include "ClientManager.h"
@@ -10,11 +13,8 @@
 #include "Util.h"
 
 CClientManager gClientManager[MAX_CLIENT];
-//////////////////////////////////////////////////////////////////////
-// Construction/Destruction
-//////////////////////////////////////////////////////////////////////
 
-CClientManager::CClientManager() // OK
+CClientManager::CClientManager()
 {
 	this->m_index = -1;
 
@@ -33,12 +33,12 @@ CClientManager::CClientManager() // OK
 	memset(this->m_HardwareId, 0, sizeof(this->m_HardwareId));
 }
 
-CClientManager::~CClientManager() // OK
+CClientManager::~CClientManager()
 {
 
 }
 
-bool CClientManager::CheckState() // OK
+bool CClientManager::CheckState()
 {
 	if (CLIENT_RANGE(this->m_index) == 0 || this->m_state == CLIENT_OFFLINE || this->m_socket == INVALID_SOCKET)
 	{
@@ -50,7 +50,7 @@ bool CClientManager::CheckState() // OK
 	}
 }
 
-bool CClientManager::CheckAlloc() // OK
+bool CClientManager::CheckAlloc()
 {
 	if (this->m_IoRecvContext == 0 || this->m_IoSendContext == 0)
 	{
@@ -62,7 +62,7 @@ bool CClientManager::CheckAlloc() // OK
 	}
 }
 
-bool CClientManager::CheckOnlineTime() // OK
+bool CClientManager::CheckOnlineTime()
 {
 	if ((GetTickCount() - this->m_OnlineTime) > MAX_ONLINE_TIME)
 	{
@@ -74,7 +74,7 @@ bool CClientManager::CheckOnlineTime() // OK
 	}
 }
 
-void CClientManager::AddClient(int index, char* ip, SOCKET socket) // OK
+void CClientManager::AddClient(int index, char* ip, SOCKET socket)
 {
 	this->m_index = index;
 
@@ -109,7 +109,7 @@ void CClientManager::AddClient(int index, char* ip, SOCKET socket) // OK
 	this->m_IoSendContext->IoSideBuffer.clear();
 #else
 	this->m_IoSendContext->IoSideBuffer.size = 0;
-#endif // SOCKET_LAUNCHER
+#endif
 
 	this->m_OnlineTime = GetTickCount();
 
@@ -127,7 +127,7 @@ void CClientManager::AddClient(char* HardwareId)
 	gmHardwareId.InsertHardwareId(this->m_HardwareId);
 }
 
-void CClientManager::DelClient() // OK
+void CClientManager::DelClient()
 {
 	gIpManager.RemoveIpAddress(this->m_IpAddr);
 
